@@ -1,6 +1,8 @@
 import cors from "cors";
 import express from "express";
 import { errorHandler, notFound } from "./middlewares/errorMiddleware.js";
+import swaggerUi from "swagger-ui-express";
+import swaggerDocument from "./TuArchivoSwagger.json" with { type: "json" };
 
 import barcodeRoutes from "./routes/barcodeRoutes.js";
 import excelRoutes from "./routes/excelRoutes.js";
@@ -35,6 +37,13 @@ app.use(express.json());
 app.get("/ping", (req, res) => {
   res.json({ status: "OK", message: "Pong" });
 });
+
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerDocument)
+);
+
 
 app.use("/api/auth", authRoutes);
 app.use("/api/categories", categoryRoutes);
