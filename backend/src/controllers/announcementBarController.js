@@ -96,7 +96,7 @@ export const updateAnnouncementBar = async (req, res) => {
 };
 
 // Admin endpoint - Delete announcement bar
-export const deleteAnnouncementBar = async (req, res) => {
+export const    deleteAnnouncementBar = async (req, res) => {
     try {
         const announcement = await AnnouncementBar.findById(req.params.id);
 
